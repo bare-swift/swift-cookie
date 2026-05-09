@@ -1,0 +1,10 @@
+swift-cookie
+Copyright (c) 2026 The bare-swift Project Authors.
+
+This product is licensed under the Apache License, Version 2.0, with LLVM
+exceptions. See LICENSE for details.
+
+This is a native bare-swift package; it is not derived from any upstream
+Rust crate. The parser implements RFC 6265 (HTTP State Management
+Mechanism) directly, with SameSite token recognition aligned to the
+RFC 6265bis draft.
