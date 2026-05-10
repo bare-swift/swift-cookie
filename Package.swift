@@ -11,14 +11,19 @@ let package = Package(
         .library(name: "Cookie", targets: ["Cookie"])
     ],
     dependencies: [
-        .package(url: "https://github.com/swiftlang/swift-docc-plugin.git", from: "1.4.0")
+        .package(url: "https://github.com/swiftlang/swift-docc-plugin.git", from: "1.4.0"),
+        .package(url: "https://github.com/bare-swift/swift-time.git", from: "0.1.0")
     ],
     targets: [
-        .target(name: "Cookie"),
+        .target(
+            name: "Cookie",
+            dependencies: [
+                .product(name: "Time", package: "swift-time")
+            ]
+        ),
         .testTarget(
             name: "CookieTests",
-            dependencies: ["Cookie"],
-            resources: [.copy("../Vectors")]
+            dependencies: ["Cookie"]
         )
     ]
 )

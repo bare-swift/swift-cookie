@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-05-10
+
+### Added
+- `Cookie.expiresAt: Time.Calendar?` — typed view over the raw `expires` string. Parses the IMF-fixdate text via `Time.RFC1123`. Returns `nil` if `expires` is unset or doesn't parse.
+- `Cookie.expiresInstant: Time.Instant?` — typed view returning a UTC `Time.Instant`.
+- `Cookie.init(name:value:domain:path:expiresAt:maxAge:secure:httpOnly:sameSite:)` — convenience initializer that takes a `Time.Instant` and stores it as canonical IMF-fixdate in `expires`.
+- 6 new tests covering canonical-form parsing, missing-Expires handling, malformed text returning `nil`, and Instant → Cookie → header → re-parsed Instant round-trip.
+
+### Dependencies
+- New: `swift-time` 0.1.0 — for the `Time.Calendar` and `Time.Instant` types used by the typed accessors.
+
+### Migration
+- Additive only. The `expires: String?` raw field still round-trips for non-canonical inputs (asctime, RFC 850 — both unsupported by `Time.RFC1123` in v0.2). Consumers receiving non-canonical inputs see `nil` from the typed getters and can fall back to the raw string.
+
 ## [0.1.0] - 2026-05-09
 
 ### Added
